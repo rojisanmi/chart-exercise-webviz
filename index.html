@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard Chart Pertamaku</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: sans-serif; background: #F0F9FF; padding: 20px; margin: 0; }
+    h1   { color: #1E3A5F; text-align: center; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;
+            max-width: 1100px; margin-left: auto; margin-right: auto; }
+    .card { background: white; border-radius: 12px; padding: 20px; min-width: 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .card h3 { margin-top: 0; color: #1E3A5F; }
+    .card.wide { grid-column: 1 / -1; }
+    .card.wide .chart-box { max-width: 420px; margin: 0 auto; }
+    /* Responsive: 1 kolom di layar kecil (smartphone) */
+    @media (max-width: 700px) {
+      body { padding: 12px; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+  <!-- Chart.js dari CDN — tidak perlu install apa pun! -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <h1>Dashboard Penjualan Kedai Kopi Bandung</h1>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Penjualan Bulanan (Bar)</h3>
+      <canvas id="barChart"></canvas>
+    </div>
+    <div class="card">
+      <h3>Tren Pengunjung (Line)</h3>
+      <canvas id="lineChart"></canvas>
+    </div>
+    <div class="card wide">
+      <h3>Kategori Produk (Pie)</h3>
+      <div class="chart-box"><canvas id="pieChart"></canvas></div>
+    </div>
+  </div>
+
+  <script>
+    // Data (data sendiri)
+    const bulan = ['Jan','Feb','Mar','Apr','Mei','Jun'];
+    const penjualan = [85, 110, 97, 134, 156, 178];          // juta rupiah
+    const pengunjung = [620, 780, 710, 960, 1130, 1340];
+
+    // 1. BAR CHART
+    new Chart(document.getElementById('barChart'), {
+      type: 'bar',
+      data: { labels: bulan,
+              datasets: [{ label: 'Penjualan (juta)',
+                           data: penjualan,
+                           backgroundColor: '#EF4444' }] },   // warna diganti
+      options: {
+        responsive: true,
+        plugins: { title: { display: true, text: 'Penjualan per Bulan (Jan–Jun)' } }
+      }
+    });
+
+    // 2. LINE CHART
+    new Chart(document.getElementById('lineChart'), {
+      type: 'line',
+      data: { labels: bulan,
+              datasets: [{ label: 'Pengunjung',
+                           data: pengunjung,
+                           borderColor: '#8B5CF6',
+                           backgroundColor: 'rgba(139,92,246,0.2)',
+                           tension: 0.4, fill: true }] },
+      options: {
+        responsive: true,
+        plugins: { title: { display: true, text: 'Jumlah Pengunjung per Bulan' } }
+      }
+    });
+
+    // 3. PIE CHART
+    new Chart(document.getElementById('pieChart'), {
+      type: 'pie',
+      data: { labels: ['Kopi','Non-Kopi','Makanan Ringan','Merchandise'],
+              datasets: [{ data: [48, 22, 22, 8],
+                           backgroundColor:
+                             ['#F97316','#14B8A6','#EAB308','#EC4899'] }] },
+      options: {
+        responsive: true,
+        plugins: { title: { display: true, text: 'Komposisi Penjualan per Kategori (%)' } }
+      }
+    });
+  </script>
+</body>
+</html>
